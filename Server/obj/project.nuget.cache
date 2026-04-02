@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "dgSpecHash": "Kh6di4I+1Zw=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Ricardo Garay\\Documents\\VisualStudioCodeProjects\\RealTimeChatApp\\Server\\Server.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Ricardo Garay\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.5\\microsoft.aspnetcore.app.internal.assets.10.0.5.nupkg.sha512",
+    "C:\\Users\\Ricardo Garay\\.nuget\\packages\\microsoft.aspnetcore.signalr\\1.2.9\\microsoft.aspnetcore.signalr.1.2.9.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1510",
+      "level": "Warning",
+      "message": "PackageReference Microsoft.AspNetCore.SignalR will not be pruned. Consider removing this package from your dependencies, as it is likely unnecessary.",
+      "projectPath": "C:\\Users\\Ricardo Garay\\Documents\\VisualStudioCodeProjects\\RealTimeChatApp\\Server\\Server.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\Ricardo Garay\\Documents\\VisualStudioCodeProjects\\RealTimeChatApp\\Server\\Server.csproj",
+      "libraryId": "Microsoft.AspNetCore.SignalR",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
+}

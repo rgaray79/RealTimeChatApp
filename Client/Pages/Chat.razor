@@ -1,0 +1,49 @@
+@using Client.Services
+@using Shared.Models
+@page "/chat"
+@inject ChatService ChatService
+
+<h3>Chat</h3>
+<input @bind="user" placeholder="Your name" />
+<input @bind="message" placeholder="Your message" />
+<button @onclick="SendMessage">Send</button>
+
+<ul>
+    @foreach (var chat in chats)
+    {
+        <li><strong>@chat.User</strong>: @chat.Message (@chat.Timestamp)</li>
+    }
+</ul>
+
+@code {
+    private string user;
+    private string message;
+    private List<ChatMessage> chats = new List<ChatMessage>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        ChatService.OnMessageReceived += (ChatMessage chat) =>
+        {
+            chats.Add(chat);
+            InvokeAsync(StateHasChanged);
+        };
+
+        await ChatService.StartAsync();
+    }
+
+    private async Task SendMessage()
+    {
+        if (!string.IsNullOrWhiteSpace(user) && !string.IsNullOrWhiteSpace(message))
+        {
+            ChatMessage? chatMessage = new ChatMessage
+            {
+                User = user,
+                Message = message,
+                Timestamp = DateTime.Now
+            };
+
+            await ChatService.SendMessage(chatMessage);
+            message = string.Empty;
+        }
+    }
+}
